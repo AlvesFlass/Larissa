@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grão Nobre - Cardápio</title>
+  <style>
+    /* Reset e configurações base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f5f0;
+      color: #5c3d2e;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #8B4513 0%, #6B4423 100%);
+      color: #fff;
+      padding: 2rem 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+    }
+    .logo {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* Categorias */
+    .categories {
+      padding: 3rem 0;
+    }
+    .category-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #5c3d2e;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+    .category-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, #8B4513, #D2691E);
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    /* Itens */
+    .menu-item {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(139, 69, 19, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(139, 69, 19, 0.2);
+    }
+    .item-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 3px solid #D2691E;
+    }
+    .item-content {
+      padding: 1.5rem;
+    }
+    .item-title {
+      font-size: 1.4rem;
+      color: #5c3d2e;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .item-description {
+      color: #7d5c47;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .item-price {
+      font-size: 1.3rem;
+      color: #8B4513;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    /* Footer */
+    .footer {
+      background: #5c3d2e;
+      color: white;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    .footer-info {
+      margin-bottom: 1rem;
+    }
+    .hours {
+      font-style: italic;
+      opacity: 0.9;
+    }
+	.modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .close {
+      position: absolute;
+      right: 10px;
+      top: 5px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #333;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 2.5rem;
+      }
+      .category-title {
+        font-size: 2rem;
+      }
+      .category-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .item-title {
+        font-size: 1.2rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 15px;
+      }
+      .header {
+        padding: 1.5rem 0;
+      }
+      .logo {
+        font-size: 2rem;
+      }
+      .categories {
+        padding: 2rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Grão Nobre</h1>
+      <p class="subtitle">Excelência em café da manhã desde 2010</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="categories">
+      
+      <!-- DOCES -->
+      <h2 class="category-title">Doces</h2>
+      <div class="category-grid">
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.RR4lpUxnEiqCG752hjZMOgHaFW?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Panqueca francesa" />
+          <div class="item-content">
+            <h3 class="item-title">Panqueca Francesa</h3>
+            <p class="item-description">Panqueca fofa com cobertura de frutas vermelhas frescas e calda de maple artesanal</p>
+            <p class="item-price">R$ 18,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse3.mm.bing.net/th/id/OIP.1tr4VpvEHiLpOkICgF79HwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Waffle Belga" />
+          <div class="item-content">
+            <h3 class="item-title">Waffle Belga</h3>
+            <p class="item-description">Waffle crocante por fora e macio por dentro, com calda de chocolate premium e chantilly</p>
+            <p class="item-price">R$ 22,50</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse2.mm.bing.net/th/id/OIP.sFBaD-aYOnQU_shCdhrbYwHaET?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Panquecas Americanas" />
+          <div class="item-content">
+            <h3 class="item-title">Panquecas Americanas</h3>
+            <p class="item-description">Pilha de panquecas fofas com fatias de banana caramelizada e mel silvestre</p>
+            <p class="item-price">R$ 16,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse3.mm.bing.net/th/id/OIP.vNkEt-89ha8KKPAXTedWmgHaFS?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rolinho de Canela" />
+          <div class="item-content">
+            <h3 class="item-title">Rolinho de Canela</h3>
+            <p class="item-description">Massa folhada recheada com canela e açúcar mascavo, coberto com glacê de cream cheese</p>
+            <p class="item-price">R$ 12,90</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALGADOS -->
+      <h2 class="category-title">Salgados</h2>
+      <div class="category-grid">
+        <div class="menu-item">
+          <img class="item-image" src="https://tse1.mm.bing.net/th/id/OIP.bsOSX5D7E6ISyQRiRq_FPAHaGx?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Croissant Especial" />
+          <div class="item-content">
+            <h3 class="item-title">Croissant Especial</h3>
+            <p class="item-description">Croissant folhado recheado com presunto parma e queijo gruyère derretido</p>
+            <p class="item-price">R$ 15,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://th.bing.com/th/id/R.ed6bb7661b7365db3f9e674f5a8d4cf5?rik=m6t1ATIpOXnbMQ&pid=ImgRaw&r=0" alt="Sanduíche Nobre" />
+          <div class="item-content">
+            <h3 class="item-title">Sanduíche Nobre</h3>
+            <p class="item-description">Pão integral artesanal com ovo pochê, bacon crocante e queijo cheddar</p>
+            <p class="item-price">R$ 19,50</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.6AelH4gW-xx3IQersT4AYQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Quiche Lorraine" />
+          <div class="item-content">
+            <h3 class="item-title">Quiche Lorraine</h3>
+            <p class="item-description">Torta salgada com massa amanteigada, recheio cremoso de bacon e queijo</p>
+            <p class="item-price">R$ 17,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://th.bing.com/th/id/R.becd3678e490c76124a8eae097d4dc02?rik=hcmOxZLa0qrCHQ&pid=ImgRaw&r=0" alt="Empadinha de Frango" />
+          <div class="item-content">
+            <h3 class="item-title">Empadinha de Frango</h3>
+            <p class="item-description">Massa amanteigada recheada com frango desfiado cremoso e azeitonas</p>
+            <p class="item-price">R$ 14,90</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOLOS -->
+      <h2 class="category-title">Bolos</h2>
+      <div class="category-grid">
+        <div class="menu-item">
+          <img class="item-image" src="https://assets.unileversolutions.com/recipes-v2/35815.jpg" alt="Bolo de Chocolate" />
+          <div class="item-content">
+            <h3 class="item-title">Bolo de Chocolate</h3>
+            <p class="item-description">Bolo úmido de chocolate belga com recheio de ganache e cobertura de chocolate</p>
+            <p class="item-price">R$ 12,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://th.bing.com/th/id/R.ae0f7f6d6d6b465c52345273bf7b90ba?rik=eBcN9OIa9meAoQ&riu=http%3a%2f%2fwebamilanesa.com.br%2fwp-content%2fuploads%2f2012%2f12%2fbolo-de-cenoura.jpg&ehk=I0j%2fLi7zhP48Qwhn3O2gDYlaNsAGkpW%2fkHc%2f3MxADSg%3d&risl=&pid=ImgRaw&r=0" alt="Bolo de Cenoura" />
+          <div class="item-content">
+            <h3 class="item-title">Bolo de Cenoura</h3>
+            <p class="item-description">Bolo de cenoura fofinho com cobertura de cream cheese e nozes caramelizadas</p>
+            <p class="item-price">R$ 11,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse3.mm.bing.net/th/id/OIP.OpXhMY81neFQFagzrdhHwgAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Bolo de Limão" />
+          <div class="item-content">
+            <h3 class="item-title">Bolo de Limão</h3>
+            <p class="item-description">Bolo amanteigado com raspas de limão siciliano e glacê cítrico</p>
+            <p class="item-price">R$ 10,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse2.mm.bing.net/th/id/OIP.UqpaZrCraFbzfPDJP_ZLNgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Red Velvet" />
+          <div class="item-content">
+            <h3 class="item-title">Red Velvet</h3>
+            <p class="item-description">Bolo aveludado vermelho com camadas de cream cheese e raspas de chocolate</p>
+            <p class="item-price">R$ 13,90</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÃES -->
+      <h2 class="category-title">Pães</h2>
+      <div class="category-grid">
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.8vtocfSp467BJFxB8EohxQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pão Sourdough" />
+          <div class="item-content">
+            <h3 class="item-title">Pão Sourdough</h3>
+            <p class="item-description">Pão artesanal de fermentação natural com casca crocante e miolo aerado</p>
+            <p class="item-price">R$ 9,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.P1Z_ToxVpzRWlJbnARYTUwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Croissant Tradicional" />
+          <div class="item-content">
+            <h3 class="item-title">Croissant Tradicional</h3>
+            <p class="item-description">Croissant folhado com manteiga francesa, dourado e crocante</p>
+            <p class="item-price">R$ 8,50</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://th.bing.com/th/id/R.5ef256afa47cb44ba40099dc413f0009?rik=O28LRNW81YbLfw&riu=http%3a%2f%2fmagiadosaromas.com.br%2fwp-content%2fuploads%2f2023%2f10%2fPao-integral-multigraos.jpg&ehk=4Bh3TF0N6I2ruJNJ5yb2hKvhTjmwh3zcU0h9VZAPm0E%3d&risl=&pid=ImgRaw&r=0" alt="Pão Integral Multigrãos" />
+          <div class="item-content">
+            <h3 class="item-title">Pão Integral Multigrãos</h3>
+            <p class="item-description">Pão integral com mix de grãos, sementes e cereais integrais</p>
+            <p class="item-price">R$ 10,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse1.explicit.bing.net/th/id/OIP.ERT7-vLWxH5iXDVgXddpUQHaFk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Brioche Artesanal" />
+          <div class="item-content">
+            <h3 class="item-title">Brioche Artesanal</h3>
+            <p class="item-description">Pão francês estilo brioche com textura macia e sabor levemente adocicado</p>
+            <p class="item-price">R$ 11,50</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <h2 class="category-title">Bebidas</h2>
+      <div class="category-grid">
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.kbjQCtA_at72z3EldA1UmQHaFJ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cappuccino Clássico" />
+          <div class="item-content">
+            <h3 class="item-title">Cappuccino Clássico</h3>
+            <p class="item-description">Café espresso com leite vaporizado e espuma cremosa, finalizado com arte latte</p>
+            <p class="item-price">R$ 12,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://tse4.mm.bing.net/th/id/OIP.OKon0FaHQjyXSTbGCX-KOAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Suco de Laranja Natural" />
+          <div class="item-content">
+            <h3 class="item-title">Suco de Laranja Natural</h3>
+            <p class="item-description">Suco de laranja fresco espremido na hora, servido com gelo</p>
+            <p class="item-price">R$ 9,90</p>
+          </div>
+        </div>
+        <div class="menu-item" onclick="">
+          <img class="item-image" src="https://i.pinimg.com/originals/0d/c3/5a/0dc35a8e6a0f36a826dd0b9d066e7ffd.jpg" alt="Chocolate Quente Premium" />
+          <div class="item-content">
+            <h3 class="item-title">Chocolate Quente Premium</h3>
+            <p class="item-description">Chocolate belga derretido com leite, coberto com chantilly e raspas de chocolate</p>
+            <p class="item-price">R$ 15,90</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img class="item-image" src="https://images.trustinnews.pt/uploads/sites/4/2020/07/smoothie.png" alt="Smoothie Bowl Energético" />
+          <div class="item-content">
+            <h3 class="item-title">Smoothie Bowl Energético</h3>
+            <p class="item-description">Mistura de frutas vermelhas, banana e iogurte grego, coberto com granola e mel</p>
+            <p class="item-price">R$ 18,90</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-info">Rua do Café, 123 – Centro – São Paulo/SP</p>
+      <p class="hours">Aberto todos os dias das 7h às 19h</p>
+      <p>&copy; 2025 Grão Nobre. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+ <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modal-img" src="" alt="">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+	<script>
+    function openModal(title, desc, img) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-img').src = img;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    // Pegar todos os itens e ativar modal automático
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('.item-image').src;
+        const title = item.querySelector('.item-title').textContent;
+        const desc = item.querySelector('.item-description').textContent;
+        openModal(title, desc, img);
+      });
+    });
+  </script>
+
+</body>
+</html>
